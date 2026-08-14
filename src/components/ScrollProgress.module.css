@@ -1,0 +1,12 @@
+.bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  height: 2px;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent-bright), var(--btn-solid-start));
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.45);
+}

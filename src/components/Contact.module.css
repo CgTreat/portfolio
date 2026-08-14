@@ -1,0 +1,123 @@
+.title {
+  font-size: clamp(2.2rem, 6.5vw, 4.6rem);
+  max-width: 16ch;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 1.25rem;
+}
+
+.focus {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.focusItem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+  color: var(--text-muted);
+  max-width: 28rem;
+  padding: 0.35rem 0;
+  transition: color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.focusItem:hover {
+  color: var(--text);
+  transform: translateX(4px);
+}
+
+.bullet {
+  width: 8px;
+  height: 8px;
+  margin-top: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+.email {
+  display: inline-block;
+  font-family: var(--font-display, var(--font-serif));
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid var(--accent);
+  margin-bottom: 0.5rem;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.email:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent-bright);
+}
+
+.location {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.85rem;
+}
+
+.full,
+.fullBtn,
+.linkedin {
+  width: 100%;
+}
+
+.linkedin,
+.fullBtn {
+  min-height: 3.4rem;
+  font-size: 1rem;
+}
+
+.secondary {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.secondary a {
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 0.15rem;
+  font-size: 0.95rem;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.secondary a:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    max-width: none;
+  }
+}

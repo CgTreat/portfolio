@@ -1,0 +1,516 @@
+.root {
+  position: relative;
+  background: #050505;
+  color: #f0f0f0;
+  overflow-x: clip;
+}
+
+.kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(240, 240, 240, 0.45);
+  margin: 0;
+}
+
+.sectionMark {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.sectionLine {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  transform-origin: left center;
+}
+
+.about,
+.work,
+.beliefs,
+.contact {
+  width: min(1180px, calc(100% - clamp(1.5rem, 5vw, 3.5rem)));
+  margin-inline: auto;
+  padding: clamp(4.5rem, 12vw, 8.5rem) 0;
+}
+
+.about {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(5rem, 14vw, 9rem) 0 clamp(5rem, 12vw, 8rem);
+  min-height: 100svh;
+}
+
+.aboutSideLabel {
+  position: absolute;
+  right: 1.25rem;
+  top: 50%;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg) translateY(50%);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(240, 240, 240, 0.45);
+  z-index: 3;
+}
+
+.aboutSideLabel::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 3.5rem;
+  margin: 0.75rem auto 0;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.aboutStage {
+  position: relative;
+  width: min(1180px, calc(100% - clamp(1.5rem, 5vw, 3.5rem)));
+  margin-inline: auto;
+  min-height: 70svh;
+}
+
+.aboutPhotoWrap {
+  position: absolute;
+  right: -12vw;
+  top: 50%;
+  translate: 0 -50%;
+  width: min(62vw, 780px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #050505;
+  /* Soft feathered circle — matches lukebaffait about portal */
+  mask-image: radial-gradient(
+    circle at 42% 50%,
+    #000 0%,
+    #000 52%,
+    rgba(0, 0, 0, 0.85) 62%,
+    rgba(0, 0, 0, 0.35) 72%,
+    transparent 82%
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at 42% 50%,
+    #000 0%,
+    #000 52%,
+    rgba(0, 0, 0, 0.85) 62%,
+    rgba(0, 0, 0, 0.35) 72%,
+    transparent 82%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.aboutPhotoInner {
+  position: absolute;
+  inset: -12%;
+  will-change: transform, filter, opacity;
+}
+
+.aboutPhoto {
+  object-fit: cover;
+  object-position: center 16%;
+  /* Base for red duotone */
+  filter: grayscale(1) contrast(1.2) brightness(0.72);
+}
+
+.aboutPhotoStreak {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    transparent 28%,
+    rgba(255, 40, 10, 0.2) 46%,
+    rgba(255, 70, 30, 0.45) 54%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  filter: blur(18px);
+  transform: scaleX(1.35);
+  opacity: 0.85;
+  animation: aboutStreak 7s ease-in-out infinite alternate;
+}
+
+.aboutPhotoTint {
+  position: absolute;
+  inset: 0;
+  background: #d41000;
+  mix-blend-mode: color;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.aboutPhotoGlow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 62% 38%, rgba(255, 70, 40, 0.55), transparent 42%),
+    radial-gradient(circle at 40% 70%, rgba(120, 0, 0, 0.45), transparent 50%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, transparent 35%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+@keyframes aboutStreak {
+  from {
+    transform: translateX(-4%) scaleX(1.3);
+    opacity: 0.65;
+  }
+  to {
+    transform: translateX(3%) scaleX(1.4);
+    opacity: 0.95;
+  }
+}
+
+.aboutContent {
+  position: relative;
+  z-index: 1;
+  max-width: 46rem;
+  padding-top: 1rem;
+}
+
+.aboutIndex {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  color: rgba(240, 240, 240, 0.4);
+  letter-spacing: 0.04em;
+}
+
+.aboutTitle {
+  font-size: clamp(2.1rem, 5.4vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  max-width: 14ch;
+}
+
+.aboutBodyBlock {
+  margin-left: clamp(0rem, 12vw, 8.5rem);
+  max-width: 28rem;
+}
+
+.aboutBody {
+  color: rgba(240, 240, 240, 0.78);
+  line-height: 1.6;
+  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+  font-weight: 400;
+  margin-bottom: 1.35rem;
+  letter-spacing: -0.01em;
+}
+
+.aboutInfoLabel {
+  margin-top: 1.75rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(240, 240, 240, 0.45);
+}
+
+.textLink {
+  display: inline-flex;
+  margin-top: 1.25rem;
+  color: #fff;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 0.15rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.workLede {
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  max-width: 34rem;
+}
+
+.projectList {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.project {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.projectLink {
+  display: grid;
+  grid-template-columns: 4rem 1fr auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: clamp(1.4rem, 3vw, 2.1rem) 0;
+  transition: color 0.35s var(--ease);
+}
+
+.projectIndex {
+  color: rgba(240, 240, 240, 0.35);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.projectTitle {
+  font-size: clamp(1.8rem, 5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  overflow: hidden;
+}
+
+.projectTitle span {
+  display: inline-block;
+  transition: transform 0.55s cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+.project:hover .projectTitle span {
+  transform: translateX(0.35rem);
+  color: #fff;
+}
+
+.projectMeta {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(240, 240, 240, 0.45);
+  justify-self: end;
+}
+
+.projectPreview {
+  position: fixed;
+  z-index: 40;
+  width: min(28vw, 320px);
+  aspect-ratio: 4 / 3;
+  margin: -10% 0 0 -8%;
+  overflow: hidden;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.previewImage {
+  object-fit: cover;
+}
+
+.beliefList {
+  list-style: none;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.beliefList li {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 1rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.beliefIndex {
+  color: var(--accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+.beliefList h3 {
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.025em;
+  margin-bottom: 0.45rem;
+  font-weight: 550;
+}
+
+.beliefList p {
+  color: rgba(240, 240, 240, 0.62);
+  max-width: 40rem;
+  line-height: 1.65;
+}
+
+.contact {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: clamp(3rem, 8vw, 5rem);
+}
+
+.contactInner {
+  position: relative;
+  z-index: 1;
+}
+
+.contactTitle {
+  font-size: clamp(2.2rem, 6vw, 4.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  max-width: 14ch;
+  margin-bottom: 2rem;
+}
+
+.contactMail {
+  display: inline-block;
+  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 0.2rem;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.contactMail:hover {
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.contactLinks {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(240, 240, 240, 0.35);
+}
+
+.contactLinks a {
+  color: rgba(240, 240, 240, 0.85);
+}
+
+.footer {
+  position: relative;
+  width: min(1180px, calc(100% - clamp(1.5rem, 5vw, 3.5rem)));
+  margin-inline: auto;
+  padding: 2.25rem 0 clamp(2.5rem, 6vw, 4rem);
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: end;
+  will-change: transform, opacity;
+}
+
+.footerLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  transform-origin: left center;
+}
+
+.footerName {
+  font-size: clamp(2.4rem, 8vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  display: grid;
+  gap: 0;
+}
+
+.footerWord {
+  display: flex;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.footerWord:first-child {
+  font-weight: 600;
+}
+
+.footerLast {
+  font-family: var(--font-accent), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(210, 220, 226, 0.95);
+}
+
+.footerChar {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.footerMeta {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(240, 240, 240, 0.5);
+}
+
+.footerMeta a {
+  transition: color 0.3s var(--ease);
+}
+
+.footerMeta a:hover {
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .aboutSideLabel {
+    display: none;
+  }
+
+  .aboutPhotoWrap {
+    position: relative;
+    right: auto;
+    top: auto;
+    translate: none;
+    width: min(92vw, 420px);
+    margin: 0 0 2.5rem auto;
+    mask-image: radial-gradient(
+      circle at 50% 50%,
+      #000 0%,
+      #000 55%,
+      rgba(0, 0, 0, 0.7) 68%,
+      transparent 82%
+    );
+    -webkit-mask-image: radial-gradient(
+      circle at 50% 50%,
+      #000 0%,
+      #000 55%,
+      rgba(0, 0, 0, 0.7) 68%,
+      transparent 82%
+    );
+  }
+
+  .aboutBodyBlock {
+    margin-left: 0;
+  }
+
+  .aboutTitle {
+    max-width: none;
+  }
+
+  .projectLink {
+    grid-template-columns: 3rem 1fr;
+  }
+
+  .projectMeta {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .projectPreview {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projectTitle span {
+    transition: none;
+  }
+
+  .footerChar {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .aboutPhotoStreak {
+    animation: none;
+  }
+}

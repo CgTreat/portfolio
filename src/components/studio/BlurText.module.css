@@ -1,0 +1,31 @@
+.wrap {
+  display: grid;
+  gap: 0.12em;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.lineInner {
+  display: block;
+  will-change: opacity, filter, transform;
+}
+
+.accentLine .lineInner {
+  font-family: var(--font-accent), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: rgba(220, 230, 235, 0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lineInner {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}

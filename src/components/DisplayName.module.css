@@ -1,0 +1,124 @@
+.name {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  line-height: 0.92;
+  perspective: 800px;
+  cursor: default;
+}
+
+.word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.charSlot {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  will-change: transform;
+  transition: text-shadow 0.35s var(--ease);
+}
+
+.name:hover .char {
+  text-shadow: 0 0 28px rgba(var(--accent-rgb), 0.22);
+}
+
+.last .char {
+  background: linear-gradient(
+    105deg,
+    rgba(235, 238, 242, 0.95) 0%,
+    #fff 40%,
+    rgba(var(--accent-rgb), 0.98) 58%,
+    rgba(235, 238, 242, 0.95) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 7s ease-in-out infinite;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.dot {
+  display: inline-block;
+  color: var(--accent);
+  font-family: var(--font-accent);
+  font-weight: 800;
+  transform-origin: center;
+  margin-left: 0.02em;
+}
+
+.lastRow {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.shimmer {
+  position: absolute;
+  inset: -8% -4%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.08) 48%,
+    transparent 66%
+  );
+  transform: translateX(-120%);
+  animation: sweep 5.5s var(--ease) 1.4s infinite;
+  mix-blend-mode: soft-light;
+}
+
+@keyframes sheen {
+  0%,
+  100% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes sweep {
+  0%,
+  70% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .char {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .last .char {
+    animation: none;
+    color: #f0f0f0;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+  }
+
+  .shimmer {
+    display: none;
+  }
+}

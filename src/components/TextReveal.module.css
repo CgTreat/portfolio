@@ -1,0 +1,20 @@
+.wrap {
+  display: inline-block;
+}
+
+.inner {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .char {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

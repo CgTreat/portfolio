@@ -1,0 +1,40 @@
+/* Signal option — Luke-inspired sharper surfaces */
+html[data-theme="signal"] {
+  --nav-h: 4.5rem;
+}
+
+html[data-theme="signal"] .display,
+html[data-theme="signal"] [class*="brandText"],
+html[data-theme="signal"] [class*="mobileLink"],
+html[data-theme="signal"] [class*="giant"],
+html[data-theme="signal"] [class*="top"] h3 {
+  font-family: var(--font-display) !important;
+}
+
+html[data-theme="signal"] [class*="portraitMask"] {
+  border-radius: 18px !important;
+}
+
+html[data-theme="signal"] [class*="card"] {
+  border-radius: 14px;
+}
+
+html[data-theme="signal"] [class*="caret"] {
+  background: var(--accent);
+}
+
+html[data-theme="signal"] [class*="scrolled"] {
+  background: rgba(10, 10, 10, 0.82);
+}
+
+html[data-theme="aura"] {
+  --nav-h: 0px;
+}
+
+html[data-theme="aura"] body::before {
+  background: transparent;
+}
+
+html[data-theme="aura"] body::after {
+  opacity: 0.03;
+}

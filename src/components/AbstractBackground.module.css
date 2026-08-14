@@ -1,0 +1,69 @@
+.bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: #000;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: scale(1.02);
+}
+
+.cssAurora {
+  display: none;
+}
+
+.cssFallback .canvas {
+  display: none;
+}
+
+.cssFallback .cssAurora {
+  display: block;
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse 58% 48% at 58% 34%, rgba(255, 52, 0, 0.78), transparent 64%),
+    radial-gradient(ellipse 40% 36% at 40% 50%, rgba(220, 40, 0, 0.4), transparent 62%);
+  filter: blur(52px);
+  animation: breathe 12s ease-in-out infinite alternate;
+}
+
+.haze {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 0%, transparent 42%, rgba(0, 0, 0, 0.62) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, transparent 50%, rgba(0, 0, 0, 0.2) 100%);
+  pointer-events: none;
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes breathe {
+  from {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(-2%, 1.5%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cssFallback .cssAurora {
+    animation: none;
+  }
+}

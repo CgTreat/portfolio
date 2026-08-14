@@ -1,0 +1,186 @@
+html[data-theme="luxe"] {
+  --bg: #070605;
+  --bg-deep: #040302;
+  --bg-elevated: #12100e;
+  --bg-card: #161310;
+  --bg-card-hover: #1d1915;
+  --text: #f3eee6;
+  --text-muted: #b0a89c;
+  --text-dim: #7d756b;
+  --accent: #c6a46b;
+  --accent-bright: #e0c48a;
+  --accent-deep: #9a7a45;
+  --accent-rgb: 198, 164, 107;
+  --accent-soft: rgba(198, 164, 107, 0.14);
+  --line: rgba(198, 164, 107, 0.12);
+  --line-strong: rgba(198, 164, 107, 0.28);
+  --ivory: #f7f1e8;
+  --surface-glow: rgba(198, 164, 107, 0.14);
+  --surface-glow-strong: rgba(198, 164, 107, 0.32);
+  --btn-solid-start: #f0e2c8;
+  --btn-solid-text: #1a150f;
+  --shadow-luxury: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(198, 164, 107, 0.08);
+  --atmosphere:
+    radial-gradient(ellipse 70% 45% at 88% 0%, rgba(198, 164, 107, 0.14), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 8% 35%, rgba(90, 60, 30, 0.18), transparent 50%),
+    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(198, 164, 107, 0.07), transparent 55%),
+    linear-gradient(180deg, #0b0a08 0%, #070605 45%, #050403 100%);
+  --display-tracking: -0.03em;
+  --font-display: var(--font-serif);
+  --font-accent: var(--font-instrument-serif), Georgia, serif;
+  --radius: 20px;
+  --radius-sm: 14px;
+}
+
+html[data-theme="signal"] {
+  --bg: #0a0a0a;
+  --bg-deep: #050505;
+  --bg-elevated: #111111;
+  --bg-card: #121212;
+  --bg-card-hover: #181818;
+  --text: #f0f0f0;
+  --text-muted: #b8b8b8;
+  --text-dim: #7a7a7a;
+  --accent: #ff1e00;
+  --accent-bright: #ff4a33;
+  --accent-deep: #c41600;
+  --accent-rgb: 255, 30, 0;
+  --accent-soft: rgba(255, 30, 0, 0.14);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --ivory: #f0f0f0;
+  --surface-glow: rgba(255, 30, 0, 0.12);
+  --surface-glow-strong: rgba(255, 30, 0, 0.28);
+  --btn-solid-start: #ffffff;
+  --btn-solid-text: #0a0a0a;
+  --shadow-luxury: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --atmosphere:
+    radial-gradient(ellipse 55% 40% at 90% 0%, rgba(255, 30, 0, 0.1), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 10% 70%, rgba(255, 255, 255, 0.03), transparent 50%),
+    linear-gradient(180deg, #0a0a0a 0%, #0a0a0a 100%);
+  --display-tracking: -0.045em;
+  --font-display: var(--font-sans);
+  --font-accent: var(--font-syne), "Segoe UI", sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+/* New — Aura: lukebaffait-inspired full redesign */
+html[data-theme="aura"] {
+  --bg: #050505;
+  --bg-deep: #000;
+  --bg-elevated: #0e0e0e;
+  --bg-card: #101010;
+  --bg-card-hover: #161616;
+  --text: #f0f0f0;
+  --text-muted: #a8a8a8;
+  --text-dim: #6e6e6e;
+  --accent: #ff3a00;
+  --accent-bright: #ff5218;
+  --accent-deep: #d02800;
+  --accent-rgb: 255, 58, 0;
+  --accent-soft: rgba(255, 58, 0, 0.16);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --ivory: #f5f5f5;
+  --surface-glow: rgba(255, 58, 0, 0.14);
+  --surface-glow-strong: rgba(255, 70, 10, 0.28);
+  --btn-solid-start: #ffffff;
+  --btn-solid-text: #050505;
+  --shadow-luxury: 0 30px 80px rgba(0, 0, 0, 0.6);
+  --atmosphere: #050505;
+  --display-tracking: -0.05em;
+  --font-display: var(--font-sans);
+  --font-accent: var(--font-instrument-serif), Georgia, serif;
+  --radius: 0;
+  --radius-sm: 0;
+  --max: 1180px;
+  --nav-h: 0px;
+}
+
+html[data-theme="luxe"] [data-theme-panel="signal"],
+html[data-theme="aura"] [data-theme-panel="signal"],
+html[data-theme="aura"] [data-theme-panel="luxe"] {
+  display: none !important;
+}
+
+html[data-theme="signal"] [data-theme-panel="luxe"],
+html[data-theme="aura"] [data-theme-panel="classic"] {
+  display: none !important;
+}
+
+html[data-theme="luxe"] [data-theme-panel="aura"],
+html[data-theme="signal"] [data-theme-panel="aura"] {
+  display: none !important;
+}
+
+html[data-theme="signal"] .display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: var(--display-tracking);
+}
+
+html[data-theme="signal"] .accent,
+html[data-theme="aura"] .accent {
+  color: var(--accent);
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+html[data-theme="signal"] .accent {
+  font-family: var(--font-syne), "Segoe UI", sans-serif;
+  font-style: normal;
+  font-weight: 700;
+}
+
+html[data-theme="aura"] .accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+html[data-theme="signal"] .btn,
+html[data-theme="aura"] .btn {
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.9rem;
+}
+
+html[data-theme="signal"] .btn-outline,
+html[data-theme="aura"] .btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-theme="signal"] .btn-outline:hover,
+html[data-theme="aura"] .btn-outline:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: none;
+}
+
+html[data-theme="signal"] .btn-solid,
+html[data-theme="aura"] .btn-solid {
+  background: #fff;
+  color: #0a0a0a;
+  border-color: #fff;
+  box-shadow: none;
+}
+
+html[data-theme="signal"] .btn-solid:hover,
+html[data-theme="aura"] .btn-solid:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  filter: none;
+  box-shadow: none;
+}
